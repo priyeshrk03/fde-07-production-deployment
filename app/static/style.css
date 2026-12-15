@@ -1,0 +1,18 @@
+:root { --fg: #1d2330; --muted: #5b6475; --accent: #2457c5; --bg: #f6f7fb; --card: #fff; --warn: #9a6700; --err: #b42318; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 0 0 4px; }
+.sub, .hint, .meta, .status { color: var(--muted); font-size: 0.85rem; margin: 4px 0; }
+label { display: block; font-weight: 600; margin: 16px 0 4px; }
+input, textarea { width: 100%; padding: 8px 10px; border: 1px solid #c9cfdb; border-radius: 6px; font: inherit; background: var(--card); }
+button { margin-top: 8px; padding: 8px 18px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: wait; }
+.chat { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.msg { padding: 10px 14px; border-radius: 8px; background: var(--card); border: 1px solid #e3e6ee; }
+.msg.user { align-self: flex-end; background: #e8eefc; max-width: 85%; }
+.msg.abstained { border-left: 4px solid var(--warn); }
+.msg.error { border-left: 4px solid var(--err); color: var(--err); }
+.msg .text { margin: 0; white-space: pre-wrap; }
+.citations { margin: 8px 0 0; padding-left: 18px; font-size: 0.85rem; }
+code { background: #eef0f5; padding: 0 4px; border-radius: 4px; }

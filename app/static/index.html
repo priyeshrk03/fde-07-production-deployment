@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dispute Ops Knowledge Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Dispute Ops Knowledge Assistant</h1>
+      <p class="sub">FDE portfolio project 7: the fde-04 RAG service, containerised. All documents and users are illustrative.</p>
+      <p id="status" class="status" role="status">Checking service&hellip;</p>
+    </header>
+
+    <section class="key">
+      <label for="api-key">API key</label>
+      <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="X-API-Key">
+      <p class="hint">Sent only to this server, as the <code>X-API-Key</code> header. Held in memory for this tab and never stored. Demo keys are listed in the README.</p>
+    </section>
+
+    <section id="chat" class="chat" aria-live="polite"></section>
+
+    <form id="ask-form" class="ask">
+      <label for="question">Question</label>
+      <textarea id="question" rows="3" maxlength="2000" required placeholder="e.g. Can I refund a transaction that has an open chargeback?"></textarea>
+      <button id="ask" type="submit">Ask</button>
+    </form>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

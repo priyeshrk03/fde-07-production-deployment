@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars (gitignored) and fill in. Placeholder values only.
+project_id        = "your-gcp-project-id"
+region            = "us-central1"
+service_name      = "fde07-rag"
+github_repository = "priyeshrk03/fde-07-production-deployment"
+
+# First deploy only; afterwards CD rolls out images.
+image_tag = "latest"
+
+llm_provider        = "local"
+llm_secret_env_vars = [] # e.g. ["ANTHROPIC_API_KEY"]; add the secret value with gcloud, not here
+
+min_instances         = 0
+max_instances         = 3
+allow_unauthenticated = false

@@ -1,0 +1,45 @@
+# Local stack: the app, plus Prometheus behind an opt-in profile.
+#   docker compose up --build                         # app only, http://localhost:8000
+#   docker compose --profile monitoring up --build    # app + Prometheus, http://localhost:9090
+name: fde07
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        APP_VERSION: local
+    image: fde-07-production-deployment:local
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-local}
+    # Optional: provider keys (ANTHROPIC_API_KEY, GEMINI_API_KEY, OPENAI_API_KEY) from a local, uncommitted .env
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - traces:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    profiles: ["monitoring"]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      app:
+        condition: service_healthy
+
+volumes:
+  traces: {}
